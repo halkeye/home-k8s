@@ -78,7 +78,7 @@ spec:
   bootstrap:
     recovery:
       backup:
-        name: postgres17-001-20261128000000
+        name: postgres17-001-20261127000000
     # initdb:
     #   postInitSQL:
     #     - ALTER SYSTEM SET search_path TO "$user", public, vcord;
