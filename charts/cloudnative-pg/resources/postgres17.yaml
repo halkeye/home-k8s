@@ -83,6 +83,9 @@ spec:
     #   postInitSQL:
     #     - ALTER SYSTEM SET search_path TO "$user", public, vcord;
     #     - CREATE EXTENSION IF NOT EXISTS vchord CASCADE;
+  securityContext:
+    appArmorProfile:
+      type: Unconfined
 ---
 apiVersion: barmancloud.cnpg.io/v1
 kind: ObjectStore
