@@ -7,8 +7,8 @@ spec:
   imageName: ghcr.io/tensorchord/cloudnative-vectorchord:17.5
   primaryUpdateStrategy: unsupervised
   storage:
-    size: 100Gi
-    storageClass: longhorn
+    size: 50Gi
+    storageClass: local-path
   enableSuperuserAccess: true
   superuserSecret:
     name: cloudnative-pg-auth-secrets
@@ -78,7 +78,7 @@ spec:
   bootstrap:
     recovery:
       backup:
-        name: postgres17-001-20261127000000
+        name: backup-postgres17-manual
     # initdb:
     #   postInitSQL:
     #     - ALTER SYSTEM SET search_path TO "$user", public, vcord;
