@@ -29,5 +29,6 @@ helmCharts:
 resources:
   - ./secret.enc.yaml
   - ./resources/clusterimagecatalog.yaml
-  - ./resources/postgres17.yaml
+  - ./resources/cluster-postgres17.yaml
   - ./resources/scheduled-backup.yaml
+  - ./resources/prometheusrule.yaml
