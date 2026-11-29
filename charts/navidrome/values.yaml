@@ -43,7 +43,7 @@ controllers:
       navidrome:
         image:
           repository: ghcr.io/navidrome/navidrome
-          tag: 0.64.2
+          tag: 0.65.0
         env:
           TZ: America/Vancouver
           ND_DATAFOLDER: /config
