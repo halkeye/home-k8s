@@ -46,7 +46,7 @@ spec:
     name: mariadb
     namespace: mariadb-operator
   passwordSecretKeyRef:
-    name: mariadb
+    name: grimmory-mariadb
     key: password
   # This field defaults to 10
   maxUserConnections: 20
@@ -63,3 +63,38 @@ spec:
 
   requeueInterval: 10h
   retryInterval: 30s
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: Grant
+metadata:
+  name: grimmory
+spec:
+  mariaDbRef:
+    name: mariadb
+    namespace: mariadb-operator
+  privileges:
+    - "CREATE"
+    - "SELECT"
+    - "INSERT"
+    - "UPDATE"
+  database: "grimmory"
+  table: "*"
+  username: grimmory
+  grantOption: false
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: Connection
+metadata:
+  name: grimmory
+spec:
+  mariaDbRef:
+    name: mariadb
+    namespace: mariadb-operator
+  username: grimmory
+  passwordSecretKeyRef:
+    name: grimmory-mariadb
+    key: password
+  database: grimmory
+  secretName: mariadb-connection
+  secretTemplate:
+    key: dsn
