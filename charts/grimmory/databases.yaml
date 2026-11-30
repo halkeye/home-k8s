@@ -98,3 +98,4 @@ spec:
   secretName: mariadb-connection
   secretTemplate:
     key: dsn
+    format: jdbc:mariadb://{{ .Username }}:{{ .Password }}@{{ .Host }}:{{ .Port }}/{{ .Database }}{{ .Params }}
