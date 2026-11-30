@@ -17,6 +17,12 @@ controllers:
               secretKeyRef:
                 name: mariadb-connection
                 key: dsn
+          DB_USER: grimmory
+          DB_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: grimmory-mariadb
+                key: password
         probes:
           liveness: &probes
             enabled: true
