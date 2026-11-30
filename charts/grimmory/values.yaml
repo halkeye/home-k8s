@@ -12,11 +12,16 @@ controllers:
         command: ["java", "--enable-native-access=ALL-UNNAMED", "--enable-preview", "-XX:-UseBASE64Intrinsics", "-jar", "/app/app.jar"]
         env:
           TZ: America/Vancouver
-          DATABASE_URL:
+          DB_PASSWORD:
             valueFrom:
               secretKeyRef:
                 key: password
-                name: DATABASE_URL
+                name: "mysql-user-grimmory"
+          DATABASE_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                key: password
+                name: "mysql-user-grimmory"
         envFrom:
           - secretRef:
               name: grimmory
