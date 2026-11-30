@@ -79,6 +79,7 @@ spec:
     - "UPDATE"
     - "DELETE"
     - "INDEX"
+    - "ALTER"
   database: "grimmory"
   table: "*"
   username: grimmory
