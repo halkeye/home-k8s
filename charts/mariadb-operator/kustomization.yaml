@@ -1,0 +1,21 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: mariadb-operator
+
+helmCharts:
+  - name: mariadb-operator-crds
+    repo: oci://ghcr.io/mariadb-operator/charts
+    releaseName: mariadb-operator-crds
+  - name: mariadb-cluster
+    repo: oci://ghcr.io/mariadb-operator/charts
+    releaseName: mariadb-cluster
+  - name: mariadb-operator
+    repo: oci://ghcr.io/mariadb-operator/charts
+    releaseName: mariadb-operator
+
+resources:
+  - ./secret.enc.yaml
+  - ./resources/cluster-mariadb.yaml
