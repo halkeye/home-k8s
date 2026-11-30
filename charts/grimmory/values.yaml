@@ -12,11 +12,17 @@ controllers:
         command: ["java", "--enable-native-access=ALL-UNNAMED", "--enable-preview", "-XX:-UseBASE64Intrinsics", "-jar", "/app/app.jar"]
         env:
           TZ: America/Vancouver
+          DATABASE_USERNAME: grimmory
           DATABASE_URL:
             valueFrom:
               secretKeyRef:
                 name: mariadb-connection
                 key: dsn
+          DATABASE_PASSWORD:
+            valueFrom:
+              secretKeyRef:
+                name: grimmory-mariadb
+                key: password
           DB_USER: grimmory
           DB_PASSWORD:
             valueFrom:
