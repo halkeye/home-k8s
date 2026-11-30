@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ../../../charts/mariadb-operator/
+
+patches:
+  - patch: |-
+      apiVersion: k8s.mariadb.com/v1alpha1
+      kind: MariaDB
+      metadata:
+        name: mariadb
+      spec:
+        bootstrapFrom:
+          s3:
+            endpoint: 172.16.10.10:9000
+            accessKeyIdSecretKeyRef: 
+              key: synology_access_key
+            secretAccessKeySecretKeyRef: 
+              key: synology_secret_key
+  - patch: |-
+      apiVersion: k8s.mariadb.com/v1alpha1
+      kind: Backup
+      metadata:
+        name: mariadb-scheduled
+      spec:
+        storage:
+          s3:
+            endpoint: 172.16.10.10:9000
+            accessKeyIdSecretKeyRef: 
+              key: synology_access_key
+            secretAccessKeySecretKeyRef: 
+              key: synology_secret_key
