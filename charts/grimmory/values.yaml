@@ -12,19 +12,11 @@ controllers:
         command: ["java", "--enable-native-access=ALL-UNNAMED", "--enable-preview", "-XX:-UseBASE64Intrinsics", "-jar", "/app/app.jar"]
         env:
           TZ: America/Vancouver
-          DB_PASSWORD:
+          DATABASE_URL:
             valueFrom:
               secretKeyRef:
-                key: password
-                name: "mysql-user-grimmory"
-          DATABASE_PASSWORD:
-            valueFrom:
-              secretKeyRef:
-                key: password
-                name: "mysql-user-grimmory"
-        envFrom:
-          - secretRef:
-              name: grimmory
+                name: mariadb-connection
+                key: dsn
         probes:
           liveness: &probes
             enabled: true
