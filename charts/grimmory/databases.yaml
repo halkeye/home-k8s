@@ -16,3 +16,48 @@ spec:
   clusterRef:
     name: mysqlcluster
   privileges: "grimmory.*:ALL"
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: Database
+metadata:
+  name: grimmory
+spec:
+  # If you want the database to be created with a different name than the resource name
+  # name: my-logical-database
+  mariaDbRef:
+    name: mariadb
+  characterSet: utf8
+  collate: utf8_general_ci
+  # Delete the resource in the database whenever the CR gets deleted.
+  # Alternatively, you can specify Skip in order to omit deletion.
+  cleanupPolicy: Delete
+  requeueInterval: 10h
+  retryInterval: 30s
+---
+apiVersion: k8s.mariadb.com/v1alpha1
+kind: User
+metadata:
+  name: grimmory
+spec:
+  # If you want the user to be created with a different name than the resource name
+  # name: user-custom
+  mariaDbRef:
+    name: mariadb
+  passwordSecretKeyRef:
+    name: mariadb
+    key: password
+  # This field defaults to 10
+  maxUserConnections: 20
+  host: "%"
+  # Delete the resource in the database whenever the CR gets deleted.
+  # Alternatively, you can specify Skip in order to omit deletion.
+  cleanupPolicy: Skip
+
+  # Require TLS when connecting with this user.
+  # See: https://mariadb.com/kb/en/securing-connections-for-client-and-server/#requiring-tls
+  # require:
+  #   issuer: "/CN=mariadb-ca"
+  #   subject: "/CN=mariadb-client"
+
+  requeueInterval: 10h
+  retryInterval: 30s
