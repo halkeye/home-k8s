@@ -17,7 +17,7 @@ spec:
     s3:
       bucket: backups
       prefix: mariadb
-      endpoint: 172.16.10.10:9000
+      endpoint: halkeye-backups.tor1.digitaloceanspaces.com
       accessKeyIdSecretKeyRef:
         name: mariadb
         key: s3_access_key
@@ -55,12 +55,12 @@ spec:
     cron: "*/1 * * * *"
     suspend: false
   timeZone: "UTC"
-  maxRetention: 720h # 30 days
+  maxRetention: 1080h # 45 days so cold storage doesn't charge
   compression: bzip2
   storage:
     s3:
       bucket: backups
-      endpoint: 172.16.10.10:9000
+      endpoint: halkeye-backups.tor1.digitaloceanspaces.com
       accessKeyIdSecretKeyRef:
         name: mariadb
         key: s3_access_key
