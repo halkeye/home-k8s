@@ -17,6 +17,7 @@ spec:
                 - { appname: envoy-gateway }
                 - { appname: envoy-gateway-crds }
                 - { appname: grafana-operator, useOverlay: true }
+                - { appname: mariadb-operator }
                 - { appname: reloader-operator, namespace: reloader }
                 - { appname: remove-empty-ns }
                 - { appname: smtp-relay }
