@@ -77,6 +77,7 @@ spec:
     - "SELECT"
     - "INSERT"
     - "UPDATE"
+    - "DELETE"
   database: "grimmory"
   table: "*"
   username: grimmory
