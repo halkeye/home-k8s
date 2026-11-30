@@ -74,6 +74,7 @@ spec:
     namespace: mariadb-operator
   privileges:
     - "CREATE"
+    - "CREATE TEMPORARY TABLES"
     - "SELECT"
     - "INSERT"
     - "UPDATE"
