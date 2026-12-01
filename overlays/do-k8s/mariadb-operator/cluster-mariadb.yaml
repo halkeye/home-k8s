@@ -62,7 +62,7 @@ spec:
   storage:
     s3:
       bucket: halkeye-backups
-      endpoint: halkeye-backups.tor1.digitaloceanspaces.com
+      endpoint: tor1.digitaloceanspaces.com
       region: tor1
       tls:
         enabled: true
