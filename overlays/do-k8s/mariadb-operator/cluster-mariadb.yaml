@@ -16,8 +16,10 @@ spec:
   bootstrapFrom:
     s3:
       bucket: halkeye-backups
-      prefix: mariadb
       endpoint: halkeye-backups.tor1.digitaloceanspaces.com
+      region: tor1
+      tls:
+        enabled: true
       accessKeyIdSecretKeyRef:
         name: mariadb
         key: s3_access_key
@@ -59,7 +61,7 @@ spec:
   compression: bzip2
   storage:
     s3:
-      bucket: backups
+      bucket: halkeye-backups
       endpoint: halkeye-backups.tor1.digitaloceanspaces.com
       region: tor1
       tls:
