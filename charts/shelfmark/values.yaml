@@ -19,6 +19,9 @@ controllers:
           PGID: '100'
           SEARCH_MODE: universal
           USING_TOR: 'false'
+        securityContext:
+          appArmorProfile:
+            type: Unconfined
         probes:
           liveness:
             enabled: true
