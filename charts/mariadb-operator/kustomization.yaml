@@ -18,4 +18,3 @@ helmCharts:
 
 resources:
   - ./secret.enc.yaml
-  - ./resources/cluster-mariadb.yaml

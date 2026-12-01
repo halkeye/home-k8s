@@ -5,3 +5,4 @@ namespace: mariadb-operator
 
 resources:
 - ../../../charts/mariadb-operator/
+- ./cluster-mariadb.yaml
