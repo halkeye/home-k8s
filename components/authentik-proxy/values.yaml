@@ -16,7 +16,7 @@ controllers:
       authentik:
         image:
           repository: ghcr.io/goauthentik/proxy
-          tag: 2026.8.7
+          tag: 2026.11.0
         env:
           AUTHENTIK_HOST: https://auth.g4v.dev
           AUTHENTIK_INSECURE: false
