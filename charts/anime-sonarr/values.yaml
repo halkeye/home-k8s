@@ -9,7 +9,7 @@ controllers:
       sonarr:
         image:
           repository: ghcr.io/home-operations/sonarr
-          tag: 5.0.0.3041
+          tag: 5.0.0.3119
         env:
           TZ: America/Vancouver
           # https://github.com/Radarr/Radarr/issues/7030#issuecomment-1039689518
