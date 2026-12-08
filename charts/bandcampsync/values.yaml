@@ -7,7 +7,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/meeb/bandcampsync
-          tag: latest@sha256:315e0c3673203266a3f123b0b1aca4a458a8d836156d7e163b1d9adf0e80a7e5
+          tag: latest@sha256:b4197d6be63d38920c078ed6b6cf65c7d8736c9c6bb08561b10ecc1b39878a31
         env:
           TZ: America/Vancouver
           IGNORES_FILE: /ignores/ignores.txt
