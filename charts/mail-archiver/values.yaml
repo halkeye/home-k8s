@@ -1,0 +1,134 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/library/common/values.schema.json
+controllers:
+  main:
+    replicas: 1
+    annotations:
+      reloader.stakater.com/auto: 'true'
+    containers:
+      main:
+        image:
+          repository: docker.io/s1t5/mailarchiver
+          tag: "2611.3"
+        env:
+          TZ: America/Vancouver
+          AllowedHosts: mail-archiver.g4v.dev
+          TimeZone__DisplayTimeZoneId: "America/Vancouver"
+          # borrowed values from https://github.com/bluevulpine/flux-talos/blob/main/kubernetes/apps/ai/mail-archiver/app/helmrelease.yaml
+          # Read-only REST API (/api/v1, upstream doc/API.md) for Bosun's
+          # count reconciliation and search checks. Bearer API keys only
+          # (no cookies); a key carries its owner's account permissions.
+          # Whole-message and attachment downloads stay off: verification
+          # needs metadata and counts, not mail bodies as files.
+          Api__Enabled: "true"
+          Api__AllowMessageDownloads: "false"
+          Api__AllowAttachmentDownloads: "false"
+          # Fixed-window budget per API key per minute (upstream default
+          # 120). Raised to 3000 for the one-time semantic-search backfill
+          # (334k messages, one GET /emails/{id} each, ~40 req/s), now
+          # done; 600 is the steady-state value for the daily incremental
+          # indexer and interactive use. Adjust up or down as needed.
+          Api__RateLimitPerMinute: "600"
+          # Archive posture: manual delete stays allowed during the
+          # phase-1 delete test; flip to "false" for production.
+          DeletionPolicy__DeletionAllowed: "true"
+          # Upload cap: upstream default. The one-time MailStore import ran
+          # as CLI Jobs off a NAS share (removed after the import).
+          # Native OIDC with Authentik. Client id/secret/admin email come
+          # from the ExternalSecret. SSO-only: local password login is
+          # disabled and users are auto-redirected to Authentik
+          # (Derek, task t_bf4be918). Re-enable by flipping
+          # DisablePasswordLogin to "false" if Authentik is unavailable.
+          OAuth__Enabled: "true"
+          OAuth__Authority: https://sso.derekjacobs.dev/application/o/mail-archiver/
+          OAuth__DisplayName: Authentik
+          OAuth__ClientScopes__0: openid
+          OAuth__ClientScopes__1: profile
+          OAuth__ClientScopes__2: email
+          OAuth__AutoApproveUsers: "false"
+          OAuth__DisablePasswordLogin: "true"
+          OAuth__AutoRedirect: "true"
+        envFrom:
+          - secretRef:
+              name: mail-archiver
+        probes:
+          liveness: &probes
+            enabled: true
+            custom: true
+            spec:
+              tcpSocket:
+                port: 5000
+              initialDelaySeconds: 30
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 6
+          readiness: *probes
+          startup:
+            enabled: true
+            custom: true
+            spec:
+              tcpSocket:
+                port: 5000
+              periodSeconds: 5
+              failureThreshold: 60
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: [ALL]
+        resources:
+          limits:
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 512Mi
+    pod:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1654
+        runAsGroup: 1654
+        fsGroup: 1654
+        fsGroupChangePolicy: OnRootMismatch
+service:
+  main:
+    controller: main
+    ports:
+      http:
+        port: 5000
+route:
+  main:
+    enabled: true
+    parentRefs:
+      - name: http-gateway
+        namespace: envoy-gateway
+        sectionName: https
+    hostnames: [mail-archiver.g4v.dev]
+    rules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /
+        backendRefs:
+          - identifier: main
+            port: http
+persistence:
+  tmp:
+    type: emptyDir
+    globalMounts:
+      - path: /tmp
+        subPath: tmp
+      - path: /app/logs
+        subPath: logs
+      - path: /app/uploads
+        subPath: uploads
+      - path: /app/exports
+        subPath: exports
+  data:
+    enabled: true
+    type: persistentVolumeClaim
+    storageClass: nas-apps
+    accessMode: ReadWriteOnce
+    size: 1Gi
+    globalMounts:
+      - path: /app/DataProtection-Keys
+        subPath: keys

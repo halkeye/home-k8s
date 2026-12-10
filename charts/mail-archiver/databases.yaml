@@ -1,0 +1,26 @@
+---
+apiVersion: db.movetokube.com/v1alpha1
+kind: PostgresUser
+metadata:
+  name: mail-archiver
+  annotations:
+    postgres.db.movetokube.com/instance: postgres17-rw
+spec:
+  role: mail-archiver
+  database: mail-archiver
+  secretName: mail-archiver-db
+  privileges: OWNER
+  secretTemplate:
+    HOST_NO_PORT: "{{ .Hostname }}"
+    PORT: "{{ .Port }}"
+---
+apiVersion: db.movetokube.com/v1alpha1
+kind: Postgres
+metadata:
+  name: mail-archiver
+  annotations:
+    postgres.db.movetokube.com/instance: postgres17-rw
+spec:
+  database: mail-archiver
+  dropOnDelete: false
+  masterRole: mail-archiver
