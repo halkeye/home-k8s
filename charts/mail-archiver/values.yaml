@@ -12,6 +12,11 @@ controllers:
           tag: "2611.3"
         env:
           TZ: America/Vancouver
+          ConnectionStrings__DefaultConnection:
+            valueFrom:
+              secretKeyRef:
+                name: mail-archiver-db-mail-archiver
+                key: POSTGRES_DOTNET_URL
           AllowedHosts: mail-archiver.g4v.dev
           TimeZone__DisplayTimeZoneId: "America/Vancouver"
           # borrowed values from https://github.com/bluevulpine/flux-talos/blob/main/kubernetes/apps/ai/mail-archiver/app/helmrelease.yaml
