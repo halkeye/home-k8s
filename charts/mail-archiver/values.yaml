@@ -17,6 +17,9 @@ controllers:
               secretKeyRef:
                 name: mail-archiver-db-mail-archiver
                 key: POSTGRES_DOTNET_URL
+          Logging__LogLevel__Default: Debug
+          Logging__LogLevel__Microsoft_AspNetCore: Information
+          Logging__LogLevel__Microsoft_EntityFrameworkCore_Database_Command: Debug
           AllowedHosts: mail-archiver.g4v.dev
           TimeZone__DisplayTimeZoneId: "America/Vancouver"
           # borrowed values from https://github.com/bluevulpine/flux-talos/blob/main/kubernetes/apps/ai/mail-archiver/app/helmrelease.yaml
