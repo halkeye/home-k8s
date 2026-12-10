@@ -15,16 +15,16 @@ helmCharts:
     releaseName: plugin-barman-cloud
     version: 0.9.0
     repo: https://cloudnative-pg.github.io/charts/
-  # - name: ext-postgres-operator
-  #   releaseName: cloudnative-pg-ext-operator
-  #   version: 3.0.0
-  #   repo: https://movetokube.github.io/postgres-operator/
-  #   valuesFile: ./values-ext-postgres.yaml
-  #   valuesInline:
-  #     fullnameOverride: cloudnative-pg-ext-operator
-  #     env:
-  #       POSTGRES_INSTANCE: postgres17-rw
-  #       POSTGRES_HOST: postgres17-rw.cloudnative-pg.svc.cluster.local:5432
+  - name: ext-postgres-operator
+    releaseName: cloudnative-pg-ext-operator
+    version: 3.0.0
+    repo: https://movetokube.github.io/postgres-operator/
+    valuesFile: ./values-ext-postgres.yaml
+    valuesInline:
+      fullnameOverride: cloudnative-pg-ext-operator
+      env:
+        POSTGRES_INSTANCE: postgres17-rw
+        POSTGRES_HOST: postgres17-rw.cloudnative-pg.svc.cluster.local:5432
 
 resources:
   - ./secret.enc.yaml
