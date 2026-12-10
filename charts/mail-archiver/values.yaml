@@ -61,26 +61,26 @@ controllers:
         envFrom:
           - secretRef:
               name: mail-archiver
-        probes:
-          liveness: &probes
-            enabled: true
-            custom: true
-            spec:
-              tcpSocket:
-                port: 5000
-              initialDelaySeconds: 30
-              periodSeconds: 10
-              timeoutSeconds: 5
-              failureThreshold: 6
-          readiness: *probes
-          startup:
-            enabled: true
-            custom: true
-            spec:
-              tcpSocket:
-                port: 5000
-              periodSeconds: 5
-              failureThreshold: 60
+        # probes:
+        #   liveness: &probes
+        #     enabled: true
+        #     custom: true
+        #     spec:
+        #       tcpSocket:
+        #         port: 5000
+        #       initialDelaySeconds: 30
+        #       periodSeconds: 10
+        #       timeoutSeconds: 5
+        #       failureThreshold: 6
+        #   readiness: *probes
+        #   startup:
+        #     enabled: true
+        #     custom: true
+        #     spec:
+        #       tcpSocket:
+        #         port: 5000
+        #       periodSeconds: 5
+        #       failureThreshold: 60
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
@@ -88,7 +88,7 @@ controllers:
             drop: [ALL]
         resources:
           limits:
-            memory: 1Gi
+            memory: 5Gi
           requests:
             cpu: 100m
             memory: 512Mi
