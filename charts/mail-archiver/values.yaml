@@ -53,6 +53,11 @@ controllers:
           OAuth__AutoApproveUsers: "true"
           OAuth__DisablePasswordLogin: "true"
           OAuth__AutoRedirect: "true"
+          # for gmail
+          BandwidthTracking__Enabled: true
+          BandwidthTracking__DailyLimitMb: 2500
+          BandwidthTracking__WarningThresholdPercent: 80
+          BandwidthTracking__PauseHoursOnLimit: 24
         envFrom:
           - secretRef:
               name: mail-archiver
