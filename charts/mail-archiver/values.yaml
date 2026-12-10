@@ -40,12 +40,12 @@ controllers:
           # (Derek, task t_bf4be918). Re-enable by flipping
           # DisablePasswordLogin to "false" if Authentik is unavailable.
           OAuth__Enabled: "true"
-          OAuth__Authority: https://sso.derekjacobs.dev/application/o/mail-archiver/
-          OAuth__DisplayName: Authentik
+          OAuth__Authority: https://auth.g4v.dev/application/o/mail-archiver/
+          OAuth__DisplayName: G4V
           OAuth__ClientScopes__0: openid
           OAuth__ClientScopes__1: profile
           OAuth__ClientScopes__2: email
-          OAuth__AutoApproveUsers: "false"
+          OAuth__AutoApproveUsers: "true"
           OAuth__DisablePasswordLogin: "true"
           OAuth__AutoRedirect: "true"
         envFrom:
