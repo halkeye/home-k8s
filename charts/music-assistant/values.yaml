@@ -10,7 +10,7 @@ controllers:
       music-assistant:
         image:
           repository: ghcr.io/music-assistant/server
-          tag: 2.10.15
+          tag: 2.10.16
         env:
           TZ: America/Vancouver
           LOG_LEVEL: info
