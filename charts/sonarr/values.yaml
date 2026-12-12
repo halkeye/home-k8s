@@ -55,6 +55,8 @@ controllers:
           startup:
             enabled: false
         securityContext:
+          appArmorProfile:
+            type: Unconfined
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
           capabilities:
