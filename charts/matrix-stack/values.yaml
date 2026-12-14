@@ -136,7 +136,10 @@ synapse:
           room_list_publication_rules:
             - action: allow
           forget_rooms_on_leave: true
-
+      4-experimental_features:
+        config: |
+          experimental_features:
+            msc4133_enabled: true # custom profile fields
     # 2-oidc:
     #   configSecret: matrix-stack-synapse2
     #   configSecretKey: synapse_oidc.yaml
