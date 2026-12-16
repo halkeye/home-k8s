@@ -10,7 +10,7 @@ controllers:
       main:
         image:
           repository: dock.mau.dev/mautrix/bluesky
-          tag: 0c2076b1b0093ed3c131520f1fd032c3898414ef-amd64
+          tag: 36d9fa307712fc3c4ac71249085abf8991d4b9c4-amd64
         env:
           TZ: America/Vancouver
           BRIDGE_DATABASE__URI:
