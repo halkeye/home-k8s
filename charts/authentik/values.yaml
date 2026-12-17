@@ -4,7 +4,7 @@ redis:
 global:
   image:
     repository: ghcr.io/goauthentik/server
-    tag: 2026.11.0
+    tag: 2026.11.1
   env:
     - name: AUTHENTIK_LOG_LEVEL
       value: warning
