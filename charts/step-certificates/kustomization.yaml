@@ -7,7 +7,7 @@ namespace: step-certificates
 
 helmCharts:
   - name: step-certificates
-    version: 1.30.1
+    version: 1.31.0
     repo: https://smallstep.github.io/helm-charts
     releaseName: step-certificates
     valuesFile: values.yaml
