@@ -5,6 +5,7 @@ global:
     repository: ghcr.io/halkeye/docker-argocd
     tag: v3.6.2.216
   networkPolicy:
+    create: false
     enabled: false
 fullnameOverride: argocd
 createClusterRoles: true
