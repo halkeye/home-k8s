@@ -10,7 +10,7 @@ controllers:
       app:
         image:
           repository: esphome/esphome
-          tag: '2026.11'
+          tag: '2026.12'
         env:
           - name: TZ
             value: America/Vancouver
