@@ -9,7 +9,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/halkeye/docker-mautrix-whatsapp
-          tag: v0.2611.0.78
+          tag: v0.2612.0.79
         env:
           TZ: America/Vancouver
           BRIDGE_DATABASE__URI:
