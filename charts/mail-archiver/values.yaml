@@ -9,7 +9,7 @@ controllers:
       main:
         image:
           repository: docker.io/s1t5/mailarchiver
-          tag: "2611.3"
+          tag: "2612.1"
         env:
           TZ: America/Vancouver
           ConnectionStrings__DefaultConnection:
