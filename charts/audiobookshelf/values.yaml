@@ -27,7 +27,7 @@ controllers:
             enabled: false
         securityContext:
           allowPrivilegeEscalation: false
-          readOnlyRootFilesystem: true
+          readOnlyRootFilesystem: false
           capabilities:
             drop: [ALL]
         resources:
@@ -78,8 +78,6 @@ persistence:
     globalMounts:
       - path: /tmp
         subPath: tmp
-      - path: /app/client-react/.next/cache
-        subPath: next-build
   audiobooks:
     type: nfs
     server: 172.16.10.10
