@@ -78,7 +78,7 @@ persistence:
     globalMounts:
       - path: /tmp
         subPath: tmp
-      - path: /app/client-react/.next/
+      - path: /app/client-react/.next/cache
         subPath: next-build
   audiobooks:
     type: nfs
