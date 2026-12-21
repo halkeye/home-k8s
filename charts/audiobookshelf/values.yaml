@@ -75,6 +75,11 @@ persistence:
     size: 10Gi
   tmp:
     type: emptyDir
+    globalMounts:
+      - path: /tmp
+        subPath: tmp
+      - path: /app/client-react/.next/
+        subPath: next-build
   audiobooks:
     type: nfs
     server: 172.16.10.10
