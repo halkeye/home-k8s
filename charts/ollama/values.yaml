@@ -30,14 +30,14 @@ controllers:
           OLLAMA_MODELS: /models
 #          OLLAMA_KEEP_ALIVE: "24h"
 #          OLLAMA_LOAD_TIMEOUT: "600"
-        lifecycle:
-          postStart:
-            exec:
-              command:
-                - /bin/sh
-                - -c
-                - ollama pull gemma3; ollama pull deepseek-r1; ollama pull llama3.2;
-                  ollama pull mistral; ollama pull qwen3:4b
+        # lifecycle:
+        #   postStart:
+        #     exec:
+        #       command:
+        #         - /bin/sh
+        #         - -c
+        #         - ollama pull gemma3; ollama pull deepseek-r1; ollama pull llama3.2;
+        #           ollama pull mistral; ollama pull qwen3:4b
         resources:
           requests:
             cpu: 500m
