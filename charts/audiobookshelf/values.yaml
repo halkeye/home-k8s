@@ -6,7 +6,7 @@ controllers:
       audiobookshelf:
         image:
           repository: ghcr.io/advplyr/audiobookshelf
-          tag: 3.0.0
+          tag: 3.0.1
         env:
           TZ: America/Vancouver
           PORT: 8080
