@@ -2,7 +2,7 @@
 bridge:
   # Basic homeserver configuration
   domain: g4v.dev
-  url: "http://matrix-stack-synapse-main.matrix.svc.cluster.local.:8008"
+  url: "http://matrix-stack-synapse-main-0.matrix.svc.cluster.local.:8008"
   mediaUrl: https://matrix.g4v.dev
   port: 9993
   bindAddress: 0.0.0.0
