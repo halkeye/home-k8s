@@ -59,6 +59,19 @@ spec:
             group: ''
             name: wildcard-tls
             namespace: envoy-gateway
+    - name: step-cert-https
+      protocol: HTTPS
+      port: 443
+      hostname: ca.g4v.dev
+      allowedRoutes:
+        namespaces:
+          from: step-certificates
+      tls:
+        certificateRefs:
+          - kind: Secret
+            group: ''
+            name: step-certificates-certs
+            namespace: step-certificates
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
