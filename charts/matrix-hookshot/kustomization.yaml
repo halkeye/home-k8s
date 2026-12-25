@@ -16,13 +16,12 @@ helmCharts:
     version: 5.4.0
     repo: https://bjw-s-labs.github.io/helm-charts
     valuesFile: values.yaml
-    releaseName: mautrix-linkedin
+    releaseName: matrix-hookshot
 
 resources:
   - ./secret.enc.yaml
-  - ./databases.yaml
 
 configMapGenerator:
-  - name: mautrix-linkedin-configmap
+  - name: matrix-hookshot
     files:
       - ./config.yaml

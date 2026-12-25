@@ -59,15 +59,15 @@ github:
   # (Optional) Configure this to enable GitHub support
   auth:
     # Authentication for the GitHub App.
-    id: {{ .GITHUB_APP_ID }}
+    id: $GITHUB_APP_ID
     privateKeyFile: /secrets/github-key.pem
   webhook:
     # Webhook settings for the GitHub app.
-    secret: {{ .GITHUB_WEBHOOK_SECRET }}
+    secret: $GITHUB_WEBHOOK_SECRET
   oauth:
     # (Optional) Settings for allowing users to sign in via OAuth.
-    client_id: {{ .GITHUB_OAUTH_CLIENT_ID }}
-    client_secret: {{ .GITHUB_OAUTH_CLIENT_SECRET }}
+    client_id: $GITHUB_OAUTH_CLIENT_ID
+    client_secret: $GITHUB_OAUTH_CLIENT_SECRET
     redirect_uri: https://hookshot.g4v.dev/oauth/
   defaultOptions:
     # (Optional) Default options for GitHub connections.
