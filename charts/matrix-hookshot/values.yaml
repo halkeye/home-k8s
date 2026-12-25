@@ -25,10 +25,8 @@ controllers:
             set -o pipefail
             set -x
 
-            date
-            find /configmap
-            find /secrets
             cat /configmap/config.yaml | envsubst > /data/config.yml
+            cp /secrets/registration.yaml /data/registration.yml
             find /data
     containers:
       main:
@@ -100,4 +98,4 @@ persistence:
   secrets:
     enabled: true
     type: secret
-    name: matrix-hookshot-passkey
+    name: matrix-hookshot-files
