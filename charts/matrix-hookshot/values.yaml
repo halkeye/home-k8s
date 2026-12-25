@@ -19,11 +19,7 @@ controllers:
         command:
           - bash
           - -c
-          - |-
-            cat /secrets/config.yaml | envsubst > /data/config.yaml
-            find /secrets
-            find /data
-            cat /data/config.yaml
+          - "cat /configmap/config.yaml | envsubst > /data/config.yaml"
     containers:
       main:
         image:
