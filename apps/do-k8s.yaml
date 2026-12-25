@@ -67,6 +67,7 @@ spec:
 
           # Matrix
           - { namespace: matrix, name: synapse-admin }
+          - { namespace: matrix, name: matrix-hookshot }
           - { namespace: matrix, name: matrix-stack }
           - { namespace: matrix, name: mautrix-bluesky }
           - { namespace: matrix, name: mautrix-gmessages }
