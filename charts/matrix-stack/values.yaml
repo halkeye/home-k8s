@@ -187,25 +187,11 @@ synapse:
       secretKey: bluesky-doublepuppet.yaml
     - secret: matrix-stack-appservice
       secretKey: bluesky-registration.yaml
-    # - secret: matrix-stack-hookshot-2
-    #   secretKey: hookshot_registration.yaml
+    - secret: matrix-stack-appservice
+      secretKey: hookshot-registration.yaml
 wellKnownDelegation:
   enabled: false
 postgres:
   enabled: false
 hookshot:
   enabled: false
-  annotations:
-    reloader.stakater.com/auto: 'true'
-  ingress:
-    host: element-hookshot.g4v.dev
-  appserviceRegistration:
-    secret: matrix-stack-hookshot-2
-    secretKey: hookshot_registration.yaml
-  passkey:
-    secret: matrix-stack-hookshot-2
-    secretKey: hookshot_passkey
-  additional:
-    permissions.yaml:
-      configSecret: matrix-stack-hookshot-2
-      configSecretKey: permissions.yaml
