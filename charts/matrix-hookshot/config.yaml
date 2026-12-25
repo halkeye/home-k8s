@@ -1,7 +1,7 @@
 ---
 bridge:
   # Basic homeserver configuration
-  domain: g4v.dev 
+  domain: g4v.dev
   url: "http://matrix-stack-synapse-main.matrix.svc.cluster.local.:8008"
   mediaUrl: https://matrix.g4v.dev
   port: 9993
@@ -12,9 +12,9 @@ logging:
   colorize: true
   json: true
   timestampFormat: HH:mm:ss:SSS
+# A passkey used to encrypt tokens stored inside the bridge.
+# Run openssl genpkey -out passkey.pem -outform PEM -algorithm RSA -pkeyopt rsa_keygen_bits:4096 to generate
 passFile: /secrets/passkey.pem
-  # A passkey used to encrypt tokens stored inside the bridge.
-  # Run openssl genpkey -out passkey.pem -outform PEM -algorithm RSA -pkeyopt rsa_keygen_bits:4096 to generate
 listeners:
   # HTTP Listener configuration.
   # Bind resource endpoints to ports and addresses.

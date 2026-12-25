@@ -91,3 +91,7 @@ persistence:
     enabled: true
     type: configMap
     name: matrix-hookshot
+  secrets:
+    enabled: true
+    type: secret
+    name: matrix-hookshot-passkey
