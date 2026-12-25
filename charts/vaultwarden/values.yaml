@@ -18,6 +18,7 @@ controllers:
           DATA_FOLDER: data
           ICON_CACHE_FOLDER: data/icon_cache
           ATTACHMENTS_FOLDER: data/attachments
+          EXPERIMENTAL_CLIENT_FEATURE_FLAGS: ssh-key-vault-item,ssh-agent
         envFrom:
           - secretRef:
               name: vaultwarden
