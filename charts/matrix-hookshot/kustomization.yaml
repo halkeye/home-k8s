@@ -25,3 +25,6 @@ configMapGenerator:
   - name: matrix-hookshot
     files:
       - ./config.yaml
+
+components:
+  - ../../components/valkey

@@ -13,11 +13,9 @@ controllers:
           tag: 1.29.0
         env:
           TZ: America/Vancouver
-          MAUTRIX_DB_URI:
-            valueFrom:
-              secretKeyRef:
-                name: '{{.Release.Name}}-db-secret-{{.Release.Name}}'
-                key: POSTGRES_URL
+        envFrom:
+          - secretRef:
+              name: matrix-hookshot
         command:
           - bash
           - -c
@@ -79,12 +77,16 @@ route:
           - identifier: main
             port: webhook
 persistence:
-  tmp:
-    enabled: true
-    type: emptyDir
   data:
     enabled: true
     type: emptyDir
+    globalMounts:
+      - path: /data
+        subPath: data
+      - path: /tmp
+        subPath: tmp
+      - path: /encryption
+        subPath: encryption
   configmap:
     enabled: true
     type: configMap

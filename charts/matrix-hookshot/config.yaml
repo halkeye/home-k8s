@@ -107,7 +107,7 @@ serviceBots:
     prefix: "!feeds"
     service: feeds
 
-#widgets:
+# widgets:
 #  # (Optional) EXPERIMENTAL support for complimentary widgets
 #  addToAdminRooms: false
 #  publicUrl: https://example.com/widgetapi/v1/static/
@@ -140,12 +140,13 @@ metrics:
   # (Optional) Prometheus metrics support
   enabled: true
 
-# cache:
-#   redisUri: redis://dragonfly.matrix.svc.cluster.local:6379
+cache:
+  redisUri: redis://valkey:6379
+
 encryption:
   storagePath: /encryption
 
-#sentry:
+# sentry:
 #  # (Optional) Configure Sentry error reporting
 #  dsn: https://examplePublicKey@o0.ingest.sentry.io/0
 #  environment: production
