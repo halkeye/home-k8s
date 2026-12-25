@@ -20,6 +20,11 @@ controllers:
           - bash
           - -c
           - |
+            set -e
+            set -u
+            set -o pipefail
+            set -x
+
             date
             find /configmap
             find /secrets
