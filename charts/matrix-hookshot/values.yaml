@@ -28,7 +28,7 @@ controllers:
             date
             find /configmap
             find /secrets
-            cat /configmap/config.yaml | envsubst > /data/config.yaml
+            cat /configmap/config.yaml | envsubst > /data/config.yml
             find /data
     containers:
       main:
