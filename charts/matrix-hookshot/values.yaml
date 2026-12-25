@@ -28,8 +28,8 @@ controllers:
             date
             find /configmap
             find /secrets
-            find /data
             cat /configmap/config.yaml | envsubst > /data/config.yaml
+            find /data
     containers:
       main:
         image:
