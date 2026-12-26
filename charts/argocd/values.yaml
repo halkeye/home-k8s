@@ -16,6 +16,27 @@ notifications:
     enabled: true
     serviceMonitor:
       enabled: true
+
+  notifiers:
+    service.webhook.matrix-hookshot: |
+      url: $matrix-hookshot-url
+      headers:
+        - name: Content-Type
+          value: application/json
+
+  templates:
+    template.app-sync-succeeded: |
+      webhook:
+        matrix-hookshot:
+          method: POST
+          body: |
+            {
+              "text": "✅ **{{.app.metadata.name}}** synced successfully to revision `{{.app.status.sync.revision}}`."
+            }
+  triggers:
+    trigger.on-sync-succeeded: |
+      - when: app.status.operationState.phase in ['Succeeded']
+        send: [app-sync-succeeded]
 controller:
   clusterAdminAccess: true
   metrics:
