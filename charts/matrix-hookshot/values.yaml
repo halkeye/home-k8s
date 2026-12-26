@@ -82,6 +82,13 @@ route:
         backendRefs:
           - identifier: main
             port: webhook
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /widgetapi
+        backendRefs:
+          - identifier: main
+            port: widgets
 persistence:
   tmp:
     enabled: true
