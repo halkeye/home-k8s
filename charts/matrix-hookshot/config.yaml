@@ -26,7 +26,7 @@ listeners:
     resources:
       - webhooks
   - port: 9001
-    bindAddress: 127.0.0.1
+    bindAddress: 0.0.0.0
     resources:
       - metrics
   - port: 9002

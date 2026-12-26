@@ -46,7 +46,7 @@ spec:
       port: 80
       allowedRoutes:
         namespaces:
-            from: All
+          from: All
     - name: https
       protocol: HTTPS
       port: 443
@@ -65,7 +65,7 @@ spec:
       hostname: ca.g4v.dev
       allowedRoutes:
         namespaces:
-          from: step-certificates
+          from: All
       tls:
         certificateRefs:
           - kind: Secret
