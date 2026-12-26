@@ -76,7 +76,7 @@ synapse:
   image:
     registry: ghcr.io
     repository: halkeye/docker-synapse
-    tag: v1.152.0.4
+    tag: v1.167.1.26
   ingress:
     host: matrix.g4v.dev
     annotations:
