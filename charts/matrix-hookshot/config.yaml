@@ -68,7 +68,7 @@ github:
     # (Optional) Settings for allowing users to sign in via OAuth.
     client_id: $GITHUB_OAUTH_CLIENT_ID
     client_secret: $GITHUB_OAUTH_CLIENT_SECRET
-    redirect_uri: https://hookshot.g4v.dev/oauth/
+    redirect_uri: https://hookshot.g4v.dev/github/oauth
   defaultOptions:
     # (Optional) Default options for GitHub connections.
     showIssueRoomLink: false
