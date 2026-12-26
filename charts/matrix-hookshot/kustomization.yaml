@@ -42,7 +42,7 @@ patches:
         value: matrix-hookshot-data
       - op: replace
         path: /spec/rclone/rcloneConfigSection
-        value: do-k8s
+        value: do-volsync
       - op: replace
         path: /spec/rclone/moverSecurityContext
         value: { runAsUser: 0, runAsGroup: 0, fsGroup: 0, fsGroupChangePolicy: OnRootMismatch }
@@ -56,7 +56,7 @@ patches:
         value: matrix-hookshot-data
       - op: replace
         path: /spec/rclone/rcloneConfigSection
-        value: do-k8s
+        value: do-volsync
       - op: replace
         path: /spec/rclone/moverSecurityContext
         value: { runAsUser: 0, runAsGroup: 0, fsGroup: 0, fsGroupChangePolicy: OnRootMismatch }
