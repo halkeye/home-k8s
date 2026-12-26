@@ -145,7 +145,6 @@ cache:
 encryption:
   storagePath: /encryption
 
-# sentry:
-#  # (Optional) Configure Sentry error reporting
-#  dsn: https://examplePublicKey@o0.ingest.sentry.io/0
-#  environment: production
+sentry:
+  dsn: https://8e98206bbd54776d61a6c6d7261b29ba@o76673.ingest.us.sentry.io/4512669199106048
+  environment: production
