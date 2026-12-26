@@ -20,6 +20,7 @@ helmCharts:
 
 resources:
   - ./secret.enc.yaml
+  - ./pvc.yaml
 
 configMapGenerator:
   - name: matrix-hookshot
@@ -28,3 +29,34 @@ configMapGenerator:
 
 components:
   - ../../components/valkey
+  - ../../components/volsync
+
+patches:
+  - target: {kind: ReplicationSource, name: volsync-backup}
+    patch: |-
+      - op: replace
+        path: /spec/sourcePVC
+        value: matrix-hookshot-data
+      - op: replace
+        path: /spec/rclone/rcloneDestPath
+        value: matrix-hookshot-data
+      - op: replace
+        path: /spec/rclone/rcloneConfigSection
+        value: do-k8s
+      - op: replace
+        path: /spec/rclone/moverSecurityContext
+        value: { runAsUser: 0, runAsGroup: 0, fsGroup: 0, fsGroupChangePolicy: OnRootMismatch }
+  - target: {kind: ReplicationDestination, name: volsync-restore}
+    patch: |-
+      - op: replace
+        path: /spec/rclone/capacity
+        value: 1Gi
+      - op: replace
+        path: /spec/rclone/rcloneDestPath
+        value: matrix-hookshot-data
+      - op: replace
+        path: /spec/rclone/rcloneConfigSection
+        value: do-k8s
+      - op: replace
+        path: /spec/rclone/moverSecurityContext
+        value: { runAsUser: 0, runAsGroup: 0, fsGroup: 0, fsGroupChangePolicy: OnRootMismatch }

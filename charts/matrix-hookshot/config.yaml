@@ -8,8 +8,8 @@ bridge:
   bindAddress: 0.0.0.0
 logging:
   # Logging settings. You can have a severity debug,info,warn,error
-  level: debug
-  colorize: true
+  level: info
+  colorize: false
   json: true
   timestampFormat: HH:mm:ss:SSS
 # A passkey used to encrypt tokens stored inside the bridge.

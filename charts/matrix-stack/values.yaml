@@ -140,6 +140,13 @@ synapse:
         config: |
           experimental_features:
             msc4133_enabled: true # custom profile fields
+            # enable encryption for hookshot
+            msc3202_device_masquerading: true
+            msc3202_transaction_extensions: true
+            msc2409_to_device_messages_enabled: true
+            msc3983_appservice_otk_claims: true
+            msc3984_appservice_key_query: true
+
     # 2-oidc:
     #   configSecret: matrix-stack-synapse2
     #   configSecretKey: synapse_oidc.yaml

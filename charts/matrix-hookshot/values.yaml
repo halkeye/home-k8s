@@ -83,7 +83,7 @@ route:
           - identifier: main
             port: webhook
 persistence:
-  data:
+  tmp:
     enabled: true
     type: emptyDir
     globalMounts:
@@ -91,8 +91,6 @@ persistence:
         subPath: data
       - path: /tmp
         subPath: tmp
-      - path: /encryption
-        subPath: encryption
   configmap:
     enabled: true
     type: configMap
@@ -101,3 +99,9 @@ persistence:
     enabled: true
     type: secret
     name: matrix-hookshot-files
+  data:
+    enabled: true
+    existingClaim: matrix-hookshot-data
+    globalMounts:
+      - path: /encryption
+        subPath: encryption
