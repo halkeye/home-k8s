@@ -11,3 +11,17 @@ spec:
     - group: ""
       kind: Secret
       name: wildcard-tls
+---
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: allow-step-cert-access
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      namespace: step-certificates
+  to:
+    - group: ""
+      kind: Secret
+      name: step-certificates-certs
