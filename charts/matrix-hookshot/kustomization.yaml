@@ -39,7 +39,7 @@ patches:
         value: matrix-hookshot-data
       - op: replace
         path: /spec/rclone/rcloneDestPath
-        value: matrix-hookshot-data
+        value: halkeye-volsync/matrix-hookshot-data
       - op: replace
         path: /spec/rclone/rcloneConfigSection
         value: do-volsync
@@ -53,7 +53,7 @@ patches:
         value: 1Gi
       - op: replace
         path: /spec/rclone/rcloneDestPath
-        value: matrix-hookshot-data
+        value: halkeye-volsync/matrix-hookshot-data
       - op: replace
         path: /spec/rclone/rcloneConfigSection
         value: do-volsync
