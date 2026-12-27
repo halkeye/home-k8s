@@ -20,7 +20,7 @@ spec:
   from:
     - group: gateway.networking.k8s.io
       kind: Gateway
-      namespace: step-certificates
+      namespace: envoy-gateway
   to:
     - group: ""
       kind: Secret
