@@ -24,4 +24,5 @@ spec:
   to:
     - group: ""
       kind: Secret
+      namespace: step-certificates
       name: step-certificates-certs
