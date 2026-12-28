@@ -29,8 +29,8 @@ spec:
   commonName: ca.g4v.dev
   # DNS SAN
   dnsNames:
-    - ca.g4v.dev
     - step-certificates.step-certificates.svc.cluster.local
+    - ca.g4v.dev
   # Duration of the certificate
   duration: 24h
   # Renew 8 hours before the certificate expiration
