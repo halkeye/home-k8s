@@ -34,4 +34,7 @@ spec:
       matches:
         - path:
             type: PathPrefix
-            value: /
+            value: /roots.pem
+        - path:
+            type: PathPrefix
+            value: /acme
