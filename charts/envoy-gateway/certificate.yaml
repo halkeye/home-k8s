@@ -29,7 +29,7 @@ spec:
   commonName: ca.g4v.dev
   # DNS SAN
   dnsNames:
-    - step-certificates.step-certificates.svc.cluster.local
+#    - step-certificates.step-certificates.svc.cluster.local
     - ca.g4v.dev
   # Duration of the certificate
   duration: 24h

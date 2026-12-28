@@ -45,7 +45,7 @@ spec:
         selector:
           dnsZones:
             - ca.g4v.dev
-            - step-certificates.step-certificates.svc.cluster.local
+#            - step-certificates.step-certificates.svc.cluster.local
             - home.arpa
 ---
 apiVersion: cert-manager.io/v1
