@@ -15,3 +15,6 @@ resources:
     memory: 180Mi
 webhook:
   timeoutSeconds: 25
+config:
+  gatewayAPI:
+    enabled: true

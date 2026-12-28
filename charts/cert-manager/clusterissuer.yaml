@@ -36,11 +36,12 @@ spec:
       name: clusterissuer-step-issuer-key
     server: https://ca.g4v.dev/acme/my-acme-provisioner/directory
     solvers:
-      - dns01:
-          cloudflare:
-            apiTokenSecretRef:
-              key: api-token
-              name: clusterissuer-acme-step-issuer-credentials
+      - http01:
+          gatewayHTTPRoute:
+            parentRefs:
+              - name: http-gateway
+                namespace: envoy-gateway
+                kind: Gateway
         selector:
           dnsZones:
             - ca.g4v.dev
