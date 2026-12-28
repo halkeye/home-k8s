@@ -17,26 +17,26 @@ spec:
     group: cert-manager.io
     kind: ClusterIssuer
   secretName: wildcard-tls
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: ca-g4v-dev-certificates
-spec:
-  # The secret name to store the signed certificate
-  secretName: ca-g4v-dev-tls
-  # Common Name
-  commonName: ca.g4v.dev
-  # DNS SAN
-  dnsNames:
-#    - step-certificates.step-certificates.svc.cluster.local
-    - ca.g4v.dev
-  # Duration of the certificate
-  duration: 24h
-  # Renew 8 hours before the certificate expiration
-  renewBefore: 8h
-  # The reference to the step issuer
-  issuerRef:
-    group: cert-manager.io
-    kind: ClusterIssuer
-    name: acme-step-issuer
+# ---
+# apiVersion: cert-manager.io/v1
+# kind: Certificate
+# metadata:
+#   name: ca-g4v-dev-certificates
+# spec:
+#   # The secret name to store the signed certificate
+#   secretName: ca-g4v-dev-tls
+#   # Common Name
+#   commonName: ca.g4v.dev
+#   # DNS SAN
+#   dnsNames:
+# #    - step-certificates.step-certificates.svc.cluster.local
+#     - ca.g4v.dev
+#   # Duration of the certificate
+#   duration: 24h
+#   # Renew 8 hours before the certificate expiration
+#   renewBefore: 8h
+#   # The reference to the step issuer
+#   issuerRef:
+#     group: cert-manager.io
+#     kind: ClusterIssuer
+#     name: acme-step-issuer

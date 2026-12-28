@@ -11,6 +11,3 @@ spec:
     - group: ""
       kind: Secret
       name: wildcard-tls
-    - group: ""
-      kind: Secret
-      name: ca-g4v-dev-tls
