@@ -102,7 +102,6 @@ spec:
           - name: phanpy
           - name: planka
           - name: seafile
-          - name: step-certificates
           - name: stirling-pdf
           - name: string-is
           - name: tautulli
