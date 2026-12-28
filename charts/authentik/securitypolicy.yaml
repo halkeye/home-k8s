@@ -2,12 +2,12 @@
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: SecurityPolicy
 metadata:
-  name: authentik
+  name: authentik-grimmory-cors
 spec:
   targetRefs:
   - group: gateway.networking.k8s.io
     kind: HTTPRoute
-    name: authentik
+    name: authentik-server
   cors:
     allowOrigins:
     - "https://grimmory.g4v.dev"
