@@ -13,4 +13,4 @@ spec:
       name: wildcard-tls
     - group: ""
       kind: Secret
-      name: step-certificates-certs
+      name: ca-g4v-dev-tls

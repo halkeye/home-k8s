@@ -70,8 +70,8 @@ spec:
         certificateRefs:
           - kind: Secret
             group: ''
-            name: step-certificates-certs
-            namespace: step-certificates
+            name: ca-g4v-dev-tls
+            namespace: envoy-gateway
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
