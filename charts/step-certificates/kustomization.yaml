@@ -14,7 +14,6 @@ helmCharts:
 
 resources:
   - ./secret.enc.yaml
-  - ./certificate.yaml
   - ./httproute.yaml
 
 patches:
