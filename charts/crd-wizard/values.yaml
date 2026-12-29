@@ -1,0 +1,10 @@
+httpRoute:
+  enabled: true
+  parentRefs:
+    - name: http-gateway
+      namespace: envoy-gateway
+      sectionName: https
+  hostnames: [crds-.g4v.dev]
+image:
+  repository: ghcr.io/pehlicd/crd-wizard
+  tag: 0.2.2
