@@ -28,7 +28,7 @@ spec:
                 - {appname: vpa}
                 - {appname: whoami, useOverlay: true}
                 - {namespace: monitoring, appname: prometheus, useOverlay: true}
-                - {namespace: monitoring, appname: matrix-alertmanager, useOverlay: true}
+                - {namespace: monitoring, appname: matrix-alertmanager}
   template:
     metadata:
       name: '{{.nameNormalized}}-{{.appname}}'
