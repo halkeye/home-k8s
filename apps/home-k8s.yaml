@@ -9,39 +9,36 @@ spec:
   generators:
     - list:
         elements:
-          - { name: externaldns-pihole, namespace: kube-system }
-          - { name: node-feature-discovery, namespace: kube-system }
-          - { name: home-metrics-server, chart: metrics-server, namespace: kube-system }
-          - { name: csi-driver-nfs, namespace: system-upgrade }
+          - {name: externaldns-pihole, namespace: kube-system}
+          - {name: node-feature-discovery, namespace: kube-system}
+          - {name: home-metrics-server, chart: metrics-server, namespace: kube-system}
+          - {name: csi-driver-nfs, namespace: system-upgrade}
 
-          - { name: longhorn, namespace: longhorn-system }
+          - {name: longhorn, namespace: longhorn-system}
 
-          - { name: home-k8s-tailscale-operator, namespace: tailscale }
+          - {name: home-k8s-tailscale-operator, namespace: tailscale}
 
-          - { namespace: cloudflare, name: cloudflared }
-
-          - { namespace: monitoring, name: prometheus }
-          - { namespace: monitoring, name: matrix-alertmanager }
+          - {namespace: cloudflare, name: cloudflared}
 
           # Exporters
-          - { namespace: monitoring, name: bambulabs-exporter }
-          - { namespace: monitoring, name: blackbox-exporter }
-          # - { namespace: monitoring, name: nut-exporter }
-          - { namespace: monitoring, name: qbittorrent-exporter }
-          - { namespace: monitoring, name: sabnzbd-exporter }
-          # - { namespace: monitoring, name: speedtest-exporter }
-          - { namespace: monitoring, name: stashapp-exporter }
-          - { namespace: monitoring, name: tailscale-exporter }
-          - { namespace: monitoring, name: unifi-poller }
+          - {namespace: monitoring, name: bambulabs-exporter}
+          - {namespace: monitoring, name: blackbox-exporter}
+          # - {namespace: monitoring, name: nut-exporter}
+          - {namespace: monitoring, name: qbittorrent-exporter}
+          - {namespace: monitoring, name: sabnzbd-exporter}
+          # - {namespace: monitoring, name: speedtest-exporter}
+          - {namespace: monitoring, name: stashapp-exporter}
+          - {namespace: monitoring, name: tailscale-exporter}
+          - {namespace: monitoring, name: unifi-poller}
 
-          - { namespace: plex, name: plex-discord-media-updates }
+          - {namespace: plex, name: plex-discord-media-updates}
 
-          - { namespace: jellyfin, name: jellyfin }
-          - { namespace: jellyfin, name: jellystat }
+          - {namespace: jellyfin, name: jellyfin}
+          - {namespace: jellyfin, name: jellystat}
 
-          - { namespace: pihole, name: pihole }
-          - { namespace: pihole, name: pihole-exporter }
-          - { namespace: pihole, name: nebula-sync }
+          - {namespace: pihole, name: pihole}
+          - {namespace: pihole, name: pihole-exporter}
+          - {namespace: pihole, name: nebula-sync}
 
           - name: amd-gpu
           - name: anime-radarr
@@ -53,8 +50,8 @@ spec:
           - name: cross-seed
           - name: crosswatch
           - name: elengrab
-          - { namespace: esphome, name: esphome }
-          - { namespace: esphome, name: esphome-device-builder }
+          - {namespace: esphome, name: esphome}
+          - {namespace: esphome, name: esphome-device-builder}
           - name: goldilocks
           - name: headlamp
           - name: immich

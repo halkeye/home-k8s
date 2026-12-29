@@ -65,7 +65,7 @@ prometheus:
     storageSpec:
       volumeClaimTemplate:
         spec:
-          storageClassName: longhorn
+          # storageClassName: longhorn
           resources:
             requests:
               storage: 50Gi

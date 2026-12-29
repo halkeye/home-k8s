@@ -13,20 +13,22 @@ spec:
           - clusters: {}
           - list:
               elements:
-                - { appname: cert-manager, useOverlay: true }
-                - { appname: envoy-gateway }
-                - { appname: envoy-gateway-crds }
-                - { appname: grafana-operator, useOverlay: true }
-                - { appname: mariadb-operator, useOverlay: true }
-                - { appname: reloader-operator, namespace: reloader }
-                - { appname: remove-empty-ns }
-                - { appname: smtp-relay }
-                - { appname: sops-secrets-operator }
-                - { appname: step-certificates }
-                - { appname: step-issuer, useOverlay: true }
-                - { appname: volsync }
-                - { appname: vpa }
-                - { appname: whoami, useOverlay: true }
+                - {appname: cert-manager, useOverlay: true}
+                - {appname: envoy-gateway}
+                - {appname: envoy-gateway-crds}
+                - {appname: grafana-operator, useOverlay: true}
+                - {appname: mariadb-operator, useOverlay: true}
+                - {appname: reloader-operator, namespace: reloader}
+                - {appname: remove-empty-ns}
+                - {appname: smtp-relay}
+                - {appname: sops-secrets-operator}
+                - {appname: step-certificates}
+                - {appname: step-issuer, useOverlay: true}
+                - {appname: volsync}
+                - {appname: vpa}
+                - {appname: whoami, useOverlay: true}
+                - {namespace: monitoring, appname: prometheus}
+                - {namespace: monitoring, appname: matrix-alertmanager}
   template:
     metadata:
       name: '{{.nameNormalized}}-{{.appname}}'

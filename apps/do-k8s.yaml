@@ -10,7 +10,6 @@ spec:
   generators:
     - list:
         elements:
-          - { namespace: monitoring, name: do-prometheus }
           # matrix
           - { namespace: matrix, name: mautrix-googlechat }
 
