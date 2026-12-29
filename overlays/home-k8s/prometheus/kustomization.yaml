@@ -6,3 +6,4 @@ namespace: monitoring
 resources:
   - ../../../charts/prometheus/
   - ./additionalScrapeConfigs.yaml
+  - ./secret.enc.yaml

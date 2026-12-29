@@ -6,7 +6,10 @@ metadata:
   labels:
     release: prometheus
 spec:
-  bearer_token_file: /etc/prometheus/secrets/prometheus-secrets/nas-syncthings-key
+  authorization:
+    credentials:
+      name: home-prometheus-secrets
+      key: nas-syncthings-key
   scheme: https
   staticConfigs:
     - targets: [syncthing.nas.g4v.dev]
@@ -33,7 +36,9 @@ spec:
   scheme: http
   metricsPath: /api/prometheus
   authorization:
-    credentialsFile: /etc/prometheus/secrets/prometheus-secrets/homeassistant-key
+    credentials:
+      name: home-prometheus-secrets
+      key: homeassistant-key
   staticConfigs:
     - targets: [homeassistant.dhcp.home:8123]
     # # - job_name: traefik
