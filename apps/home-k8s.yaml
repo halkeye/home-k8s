@@ -47,6 +47,7 @@ spec:
           - name: bandcampsync
           - name: bookorbit
           - name: cloudnative-pg
+          - name: crd-wizard
           - name: cross-seed
           - name: crosswatch
           - name: elengrab
