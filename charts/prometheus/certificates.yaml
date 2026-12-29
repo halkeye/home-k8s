@@ -6,6 +6,7 @@ metadata:
 spec:
   commonName: 'prometheus-operated.monitoring.svc.cluster.local'
   dnsNames:
+    - 'prometheus-operated.monitoring.svc.cluster.local'
     - 'prometheus.g4v.dev'
     - 'prometheus-do.g4v.dev'
     - 'prometheus-h.g4v.dev'
