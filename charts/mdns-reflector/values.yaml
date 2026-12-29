@@ -9,7 +9,7 @@ controllers:
       lms:
         image:
           repository: flungo/avahi
-          tag: latest@sha256:0f92a7b823aaff2a5dd9a386ba88ceeb67ef4de6f0c47b8e0e45f064c83c6976
+          tag: latest@sha256:d4d8193b6c0aad3bf6d9696b64051be031f39eb26df3a7ba96f67896ce7eb3cb
         env:
           REFLECTOR_ENABLE_REFLECTOR: true
         securityContext:
