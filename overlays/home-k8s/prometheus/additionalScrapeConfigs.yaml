@@ -1,0 +1,51 @@
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: nas-syncthing-job
+  labels:
+    release: prometheus
+spec:
+  bearer_token_file: /etc/prometheus/secrets/prometheus-secrets/nas-syncthings-key
+  scheme: https
+  staticConfigs:
+    - targets: [syncthing.nas.g4v.dev]
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: nas-smartctl
+  labels:
+    release: prometheus
+spec:
+  scheme: https
+  staticConfigs:
+    - targets: [smartctl-exporter.nas.g4v.dev:443]
+---
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: ScrapeConfig
+metadata:
+  name: homeassistant
+  labels:
+    release: prometheus
+spec:
+  scrapeInterval: 60s
+  scheme: http
+  metricsPath: /api/prometheus
+  authorization:
+    credentialsFile: /etc/prometheus/secrets/prometheus-secrets/homeassistant-key
+  staticConfigs:
+    - targets: [homeassistant.dhcp.home:8123]
+    # # - job_name: traefik
+    # #   static_configs:
+    # #     - targets: ['traefik.nas.g4v.dev:8000']
+    # # - job_name: nas-node
+    # #   scheme: https
+    # #   static_configs:
+    # #     - targets: ['node-exporter.nas.g4v.dev:443']
+    # # - job_name: nas-cadvisor
+    # #   scheme: https
+    # #   static_configs:
+    # #     - targets: ['cadvisor.nas.g4v.dev:443']
+    # #       labels:
+    # #         cluster: 'nas'
