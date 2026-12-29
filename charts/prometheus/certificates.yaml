@@ -12,7 +12,7 @@ spec:
   issuerRef:
     kind: StepClusterIssuer
     name: step-issuer
-    group: certmanager.step.sm/v1beta1
+    group: certmanager.step.sm
   secretName: "prometheus-mtls-tls"
   usages:
     - server auth
