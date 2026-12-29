@@ -52,3 +52,6 @@ patches:
       - op: replace
         path: /spec/externalUrl
         value: https://prometheus-do.g4v.dev
+      - op: replace
+        path: /spec/externalLabels/cluster
+        value: do-k8s
