@@ -1,0 +1,19 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: "prometheus"
+spec:
+  commonName: 'prometheus-operated.monitoring.svc.cluster.local'
+  dnsNames:
+    - 'prometheus.g4v.dev'
+    - 'prometheus-do.g4v.dev'
+    - 'prometheus-h.g4v.dev'
+  issuerRef:
+    kind: StepClusterIssuer
+    name: step-issuer
+    group: certmanager.step.sm/v1beta1
+  secretName: "prometheus-mtls-tls"
+  usages:
+    - server auth
+    - client auth
