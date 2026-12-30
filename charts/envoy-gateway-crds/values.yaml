@@ -1,5 +1,8 @@
 ---
 crds:
+  envoyGateway:
+    enabled: true
+    channel: standard
   gatewayAPI:
     enabled: true
     channel: standard
