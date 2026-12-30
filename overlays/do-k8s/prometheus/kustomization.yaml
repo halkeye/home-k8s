@@ -67,8 +67,8 @@ patches:
   - target:
       group: gateway.networking.k8s.io
       version: v1
-      kind: TLSRoute
-      name: prometheus-mtls
+      kind: HTTPRoute
+      name: prometheus-prometheus-redirect
     patch: |-
       - op: replace
         path: /spec/hostnames

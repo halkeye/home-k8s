@@ -1,15 +1,4 @@
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: prometheus-probe-config
-data:
-  http.yaml: |
-    tls_config:
-      cert_file: /etc/prometheus/secrets/prometheus-mtls-tls/tls.crt
-      key_file: /etc/prometheus/secrets/prometheus-mtls-tls/tls.key
-      # connecting to localhost, which isn't in the certificate
-      insecure_skip_verify: true
+# envoy terminates TLS and checks the client certificate
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: ListenerSet
@@ -24,29 +13,16 @@ spec:
   listeners:
     - name: prometheus-mtls
       hostname: prometheus-h.g4v.dev
-      protocol: TLS
+      protocol: HTTPS
       port: 443
       tls:
-        mode: Passthrough
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            group: ''
+            name: wildcard-tls
+            namespace: envoy-gateway
 ---
-apiVersion: gateway.networking.k8s.io/v1
-kind: TLSRoute
-metadata:
-  name: prometheus-mtls
-spec:
-  parentRefs:
-    - group: gateway.networking.k8s.io
-      kind: ListenerSet
-      name: prometheus
-      sectionName: prometheus-mtls
-  hostnames:
-    - prometheus-h.g4v.dev
-  rules:
-    - backendRefs:
-        - name: prometheus-prometheus
-          port: 9090
----
-# alertmanager: envoy terminates TLS and checks the client certificate
 apiVersion: gateway.networking.k8s.io/v1
 kind: ListenerSet
 metadata:
@@ -63,19 +39,23 @@ spec:
       protocol: HTTPS
       port: 443
       tls:
+        mode: Terminate
         certificateRefs:
           - kind: Secret
             group: ''
             name: wildcard-tls
             namespace: envoy-gateway
 ---
-# replaces the gateway wide ClientTrafficPolicy for this listener, they don't merge
+# replaces the gateway wide ClientTrafficPolicy for these listeners, they don't merge
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: ClientTrafficPolicy
 metadata:
-  name: alertmanager-mtls
+  name: monitoring-mtls
 spec:
   targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: prometheus
     - group: gateway.networking.k8s.io
       kind: ListenerSet
       name: alertmanager
