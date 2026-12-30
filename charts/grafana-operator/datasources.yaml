@@ -39,11 +39,6 @@ spec:
         secretKeyRef:
           name: "grafana-client-tls"
           key: "tls.key"
-    - targetPath: "secureJsonData.tlsCACert"
-      valueFrom:
-        secretKeyRef:
-          name: "grafana-client-tls"
-          key: "ca.crt"
   datasource:
     name: prometheus-do-k8s
     type: prometheus
@@ -52,10 +47,11 @@ spec:
     isDefault: false
     jsonData:
       url: https://prometheus-do.g4v.dev
-      tlsAuthWithCACert: true
       tlsAuth: true
       prometheusType: Prometheus
-    secureJsonData: {}
+    secureJsonData:
+      tlsClientCert: "${tls.crt}"
+      tlsClientKey: "${tls.key}"
 ---
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDatasource
