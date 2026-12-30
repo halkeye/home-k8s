@@ -69,3 +69,36 @@ spec:
     jsonData:
       implementation: prometheus
       handleGrafanaManagedAlerts: false
+---
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDatasource
+metadata:
+  name: alertmanager-do
+spec:
+  instanceSelector:
+    matchLabels:
+      dashboards: "grafana"
+  valuesFrom:
+    - targetPath: "secureJsonData.tlsClientCert"
+      valueFrom:
+        secretKeyRef:
+          name: "grafana-client-tls"
+          key: "tls.crt"
+    - targetPath: "secureJsonData.tlsClientKey"
+      valueFrom:
+        secretKeyRef:
+          name: "grafana-client-tls"
+          key: "tls.key"
+  datasource:
+    name: alertmanager-do
+    type: alertmanager
+    access: proxy
+    url: https://alertmanager-do.g4v.dev
+    jsonData:
+      implementation: prometheus
+      handleGrafanaManagedAlerts: false
+      url: https://alertmanager-do.g4v.dev
+      tlsAuth: true
+    secureJsonData:
+      tlsClientCert: "${tls.crt}"
+      tlsClientKey: "${tls.key}"
