@@ -22,7 +22,7 @@ spec:
                 - {appname: remove-empty-ns}
                 - {appname: smtp-relay}
                 - {appname: sops-secrets-operator}
-                - {appname: step-certificates}
+                - {appname: step-certificates, useOverlay: true}
                 - {appname: step-issuer, useOverlay: true}
                 - {appname: volsync}
                 - {appname: vpa}
