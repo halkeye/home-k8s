@@ -18,6 +18,7 @@ resources:
   - dashboards-other.yaml
   - dashboards-programming.yaml
   - dashboards-software.yaml
+  - ./certificates.yaml
 
 # https://grafana.github.io/grafana-operator/docs/installation/kustomize/#argocd
 patches:

@@ -1,0 +1,14 @@
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: "grafana-client-cert"
+spec:
+  commonName: 'grafana.home.arpa'
+  issuerRef:
+    kind: StepClusterIssuer
+    name: step-issuer
+    group: certmanager.step.sm
+  secretName: "grafana-client-tls"
+  usages:
+    - client auth
