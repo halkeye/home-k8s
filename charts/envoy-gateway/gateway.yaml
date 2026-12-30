@@ -35,6 +35,12 @@ metadata:
   name: http-gateway
 spec:
   gatewayClassName: eg
+  allowedListeners:
+    namespaces:
+      from: Selector
+      selector:
+        matchLabels:
+          kubernetes.io/metadata.name: monitoring
   infrastructure:
     parametersRef:
       group: gateway.envoyproxy.io

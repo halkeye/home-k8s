@@ -55,3 +55,21 @@ patches:
       - op: replace
         path: /spec/externalLabels/cluster
         value: do-k8s
+  - target:
+      group: gateway.networking.k8s.io
+      version: v1
+      kind: ListenerSet
+      name: prometheus
+    patch: |-
+      - op: replace
+        path: /spec/listeners/0/hostname
+        value: prometheus-do.g4v.dev
+  - target:
+      group: gateway.networking.k8s.io
+      version: v1
+      kind: TLSRoute
+      name: prometheus-mtls
+    patch: |-
+      - op: replace
+        path: /spec/hostnames
+        value: [prometheus-do.g4v.dev]

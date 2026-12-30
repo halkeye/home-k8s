@@ -46,6 +46,15 @@ alertmanager:
 prometheus:
   enabled: true
   # agentMode: true
+  serviceMonitor:
+    scheme: https
+    tlsConfig:
+      serverName: prometheus-operated.monitoring.svc.cluster.local
+      ca:
+        secret: {name: prometheus-mtls-tls, key: ca.crt}
+      cert:
+        secret: {name: prometheus-mtls-tls, key: tls.crt}
+      keySecret: {name: prometheus-mtls-tls, key: tls.key}
   monitor:
     relabelings:
       - action: replace
@@ -57,6 +66,41 @@ prometheus:
     externalUrl: https://prometheus-h.g4v.dev
     secrets:
       - prometheus-secrets
+      - prometheus-mtls-tls
+    configMaps:
+      - prometheus-probe-config
+    web:
+      tlsConfig:
+        clientAuthType: RequireAndVerifyClientCert
+        cert:
+          secret: {name: prometheus-mtls-tls, key: tls.crt}
+        keySecret: {name: prometheus-mtls-tls, key: tls.key}
+        client_ca:
+          secret: {name: prometheus-mtls-tls, key: ca.crt}
+    # the config-reloader can't present a client cert, so it can't POST /-/reload
+    reloadStrategy: ProcessSignal
+    # kubelet httpGet probes can't present a client cert either
+    containers:
+      - name: prometheus
+        startupProbe:
+          exec:
+            command: &ready
+              - promtool
+              - check
+              - ready
+              - --url=https://localhost:9090
+              - --http.config.file=/etc/prometheus/configmaps/prometheus-probe-config/http.yaml
+        readinessProbe:
+          exec:
+            command: *ready
+        livenessProbe:
+          exec:
+            command:
+              - promtool
+              - check
+              - healthy
+              - --url=https://localhost:9090
+              - --http.config.file=/etc/prometheus/configmaps/prometheus-probe-config/http.yaml
     # logLevel: debug
     # remoteWrite:
     #   - url: https://prometheus-do.g4v.dev/api/v1/write
@@ -78,11 +122,16 @@ prometheus:
   route:
     main:
       enabled: true
-      hostnames: [prometheus-h.g4v.dev, prometheus.h.g4v.dev]
+      # https is passed through by the TLSRoute in mtls.yaml; this redirects
+      # http and is what external-dns creates the DNS record from
+      hostnames: [prometheus-h.g4v.dev]
+      annotations:
+        external-dns.alpha.kubernetes.io/cloudflare-proxied: "false"
+      httpsRedirect: true
       parentRefs:
         - name: http-gateway
           namespace: envoy-gateway
-          sectionName: https
+          sectionName: http
 grafana:
   enabled: false
 defaultRules:
