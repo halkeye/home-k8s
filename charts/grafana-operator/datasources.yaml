@@ -51,6 +51,7 @@ spec:
     url: https://prometheus-do.g4v.dev
     isDefault: false
     jsonData:
+      url: https://prometheus-do.g4v.dev
       tlsAuthWithCACert: true
       tlsAuth: true
       prometheusType: Prometheus
