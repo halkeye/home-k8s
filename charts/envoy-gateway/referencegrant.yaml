@@ -7,6 +7,9 @@ spec:
     - group: gateway.networking.k8s.io
       kind: Gateway
       namespace: envoy-gateway
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      namespace: monitoring
   to:
     - group: ""
       kind: Secret

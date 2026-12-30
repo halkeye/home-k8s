@@ -17,11 +17,26 @@ alertmanager:
   route:
     main:
       enabled: true
-      hostnames: [alertmanager-h.g4v.dev, alertmanager.h.g4v.dev]
+      # requires a client certificate, see mtls.yaml
+      hostnames: [alertmanager-h.g4v.dev]
+      annotations:
+        external-dns.alpha.kubernetes.io/cloudflare-proxied: "false"
+      parentRefs:
+        - group: gateway.networking.k8s.io
+          kind: ListenerSet
+          name: alertmanager
+          sectionName: alertmanager-mtls
+    # redirects http, and is what external-dns creates the DNS record from
+    redirect:
+      enabled: true
+      hostnames: [alertmanager-h.g4v.dev]
+      annotations:
+        external-dns.alpha.kubernetes.io/cloudflare-proxied: "false"
+      httpsRedirect: true
       parentRefs:
         - name: http-gateway
           namespace: envoy-gateway
-          sectionName: https
+          sectionName: http
   alertmanagerSpec:
     secrets: [alertmanager-secrets]
   externalUrl: https://alertmanager-h.g4v.dev

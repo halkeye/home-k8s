@@ -73,3 +73,21 @@ patches:
       - op: replace
         path: /spec/hostnames
         value: [prometheus-do.g4v.dev]
+  - target:
+      group: gateway.networking.k8s.io
+      version: v1
+      kind: HTTPRoute
+      name: prometheus-alertmanager-redirect
+    patch: |-
+      - op: replace
+        path: /spec/hostnames
+        value: [alertmanager-do.g4v.dev]
+  - target:
+      group: gateway.networking.k8s.io
+      version: v1
+      kind: ListenerSet
+      name: alertmanager
+    patch: |-
+      - op: replace
+        path: /spec/listeners/0/hostname
+        value: alertmanager-do.g4v.dev
