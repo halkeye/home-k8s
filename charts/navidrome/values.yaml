@@ -9,31 +9,31 @@ defaultPodOptions:
     fsGroup: 100
     fsGroupChangePolicy: OnRootMismatch
 controllers:
-  authentik:
-    annotations:
-      reloader.stakater.com/auto: 'true'
-    containers:
-      authentik:
-        image:
-          repository: ghcr.io/goauthentik/proxy
-          tag: 2026.11.1
-        env:
-          AUTHENTIK_HOST: https://auth.g4v.dev
-          AUTHENTIK_INSECURE: false
-        envFrom:
-          - secretRef:
-              name: authentik
-        resources:
-          limits:
-            memory: 110Mi
-          requests:
-            cpu: 30m
-            memory: 110Mi
-        securityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop: [ALL]
-          readOnlyRootFilesystem: true
+  # authentik:
+  #   annotations:
+  #     reloader.stakater.com/auto: 'true'
+  #   containers:
+  #     authentik:
+  #       image:
+  #         repository: ghcr.io/goauthentik/proxy
+  #         tag: 2026.11.1
+  #       env:
+  #         AUTHENTIK_HOST: https://auth.g4v.dev
+  #         AUTHENTIK_INSECURE: false
+  #       envFrom:
+  #         - secretRef:
+  #             name: authentik
+  #       resources:
+  #         limits:
+  #           memory: 110Mi
+  #         requests:
+  #           cpu: 30m
+  #           memory: 110Mi
+  #       securityContext:
+  #         allowPrivilegeEscalation: false
+  #         capabilities:
+  #           drop: [ALL]
+  #         readOnlyRootFilesystem: true
   navidrome:
     annotations:
       reloader.stakater.com/auto: 'true'
@@ -63,13 +63,13 @@ controllers:
           limits:
             memory: 1Gi
 service:
-  authentik:
-    controller: authentik
-    ports:
-      http:
-        port: 9000
-      https:
-        port: 9443
+  # authentik:
+  #   controller: authentik
+  #   ports:
+  #     http:
+  #       port: 9000
+  #     https:
+  #       port: 9443
   navidrome:
     controller: navidrome
     ports:
@@ -89,31 +89,41 @@ route:
               type: PathPrefix
               value: /
         backendRefs:
-          - identifier: authentik
-            port: http
-        timeouts:
-          request: 0s  # websocket, never time out
-          backendRequest: 0s  # websocket, never time out
-      - matches:
-          - path:
-              type: PathPrefix
-              value: /share/
-        backendRefs:
           - identifier: navidrome
             port: http
         timeouts:
           request: 0s  # websocket, never time out
           backendRequest: 0s  # websocket, never time out
-      - matches:
-          - path:
-              type: PathPrefix
-              value: /rest/
-        backendRefs:
-          - identifier: navidrome
-            port: http
-        timeouts:
-          request: 0s  # websocket, never time out
-          backendRequest: 0s  # websocket, never time out
+      # - matches:
+      #     - path:
+      #         type: PathPrefix
+      #         value: /
+      #   backendRefs:
+      #     - identifier: authentik
+      #       port: http
+      #   timeouts:
+      #     request: 0s  # websocket, never time out
+      #     backendRequest: 0s  # websocket, never time out
+      # - matches:
+      #     - path:
+      #         type: PathPrefix
+      #         value: /share/
+      #   backendRefs:
+      #     - identifier: navidrome
+      #       port: http
+      #   timeouts:
+      #     request: 0s  # websocket, never time out
+      #     backendRequest: 0s  # websocket, never time out
+      # - matches:
+      #     - path:
+      #         type: PathPrefix
+      #         value: /rest/
+      #   backendRefs:
+      #     - identifier: navidrome
+      #       port: http
+      #   timeouts:
+      #     request: 0s  # websocket, never time out
+      #     backendRequest: 0s  # websocket, never time out
 persistence:
   data:
     enabled: true
