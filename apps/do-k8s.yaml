@@ -81,7 +81,6 @@ spec:
           - { namespace: kube-system, name: do-ingress-nginx }
 
           - name: authentik
-          - name: bytestash
           - name: changedetection
           - name: excalidraw
           - name: externaldns-cloudflare
@@ -94,12 +93,9 @@ spec:
           - name: libmedium
           - name: loki
           - name: metrics-server
-          - name: microbin
           - name: miniflux
           - name: not-the-plants
           - name: opentelemetry-collector
-          - name: phanpy
-          - name: planka
           - name: seafile
           - name: stirling-pdf
           - name: string-is
@@ -107,7 +103,6 @@ spec:
           - name: teamspeak
           - name: tempo
           - name: umami
-          - name: vikunja
   template:
     metadata:
       name: '{{- if index . "prefix" -}}{{ .prefix }}-{{ end }}{{.name}}'
