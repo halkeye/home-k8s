@@ -12,6 +12,7 @@ controllers:
         command: ["java", "--enable-native-access=ALL-UNNAMED", "--enable-preview", "-XX:-UseBASE64Intrinsics", "-jar", "/app/app.jar"]
         env:
           TZ: America/Vancouver
+          LOG_LEVEL: DEBUG
           DATABASE_USERNAME: grimmory
           DATABASE_URL:
             valueFrom:
