@@ -9,9 +9,21 @@ controllers:
         image:
           repository: docker.io/grimmory/grimmory
           tag: v3.7.0@sha256:aab055e8fe7ab34d5821b7ab3ad7b2b118f9aa8dfdd7e74764f9ea3aa35cc241
-        command: ["java", "--enable-native-access=ALL-UNNAMED", "--enable-preview", "-XX:-UseBASE64Intrinsics", "-jar", "/app/app.jar"]
+        command:
+          - "java"
+          - "-Dhttp.proxyHost=home-socks-proxy.tailscale.svc.cluster.local."
+          - "-Dhttp.proxyPort=1080"
+          - "-Dhttps.proxyHost=home-socks-proxy.tailscale.svc.cluster.local."
+          - "-Dhttps.proxyPort=1080"
+          - "--enable-native-access=ALL-UNNAMED"
+          - "--enable-preview"
+          - "-XX:-UseBASE64Intrinsics"
+          - "-jar"
+          - "/app/app.jar"
         env:
           TZ: America/Vancouver
+          HTTP_PROXY: "socks5://home-socks-proxy.tailscale.svc.cluster.local.:1080"
+          HTTPS_PROXY: "socks5://home-socks-proxy.tailscale.svc.cluster.local.:1080"
           LOG_LEVEL: DEBUG
           DATABASE_USERNAME: grimmory
           DATABASE_URL:
